@@ -8,7 +8,12 @@ on:
     - cron: "30 21 * * 1-5"     # after the close (5:30am Malaysia)
   push:
     branches: [main]             # publish page changes right away
-  workflow_dispatch: {}          # "Run workflow" button for a manual refresh
+  workflow_dispatch:             # "Run workflow" button for a manual refresh; the external timer (cron-job.org) also uses it
+    inputs:
+      source:
+        description: "timer = external timer (cron-job.org); empty = manual"
+        required: false
+        default: ""
 
 permissions:
   contents: read
